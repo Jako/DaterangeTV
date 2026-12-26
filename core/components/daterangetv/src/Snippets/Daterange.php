@@ -24,9 +24,11 @@ class Daterange extends OutputFilter
             'value' => '',
             'tvname' => '',
             'docid::int' => (isset($this->modx->resource)) ? $this->modx->resource->get('id') : 0,
-            'format' => '%e.| %B |%Y',
-            'separator' => '&thinsp;–&thinsp;',
+            'format' => $this->daterangetv->getOption('format') ?: '%e.| %B |%Y',
+            'separator' => $this->daterangetv->getOption('separator') ?: '&thinsp;–&thinsp;',
             'locale' => '',
+            'showTime' => '',
+            'timeFormat' => $this->daterangetv->getOption('time_format') ?: '%H:%M',
             'stripEqualParts' => true,
             'tag' => '',
             'options::associativeJson' => [],
@@ -42,6 +44,7 @@ class Daterange extends OutputFilter
     public function execute()
     {
         $value = $this->getProperty('value');
+        $properties = $this->getProperties();
         if (!$value) {
             $tvname = $this->getProperty('tvname');
             $docid = $this->getProperty('docid');
@@ -50,6 +53,9 @@ class Daterange extends OutputFilter
                 // Get the raw content of the TV
                 $value = $tv->getValue($docid);
                 $inputProperties = $tv->get('input_properties');
+                if ($this->getProperty('showTime', '') === '') {
+                    $properties['showTime'] = $inputProperties['showTime'] ?? false;
+                }
                 // end value is stored in a different template variable
                 if (isset($inputProperties['endTV'])) {
                     $resource = $this->modx->getObject('modTemplateVarResource', [
@@ -64,6 +70,6 @@ class Daterange extends OutputFilter
             }
         }
 
-        return $this->daterangetv->getDaterange($value, $this->getProperties());
+        return $this->daterangetv->getDaterange($value, $properties);
     }
 }

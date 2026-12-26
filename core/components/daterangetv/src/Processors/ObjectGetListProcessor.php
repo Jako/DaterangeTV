@@ -52,6 +52,31 @@ class ObjectGetListProcessor extends modObjectGetListProcessor
 
     /**
      * {@inheritDoc}
+     * @return string[]
+     */
+    public function getLanguageTopics()
+    {
+        if (file_exists($this->daterangetv->getOption('corePath') . 'lexicon/' . $this->modx->getOption('manager_language', [], 'en') . '/custom.inc.php')) {
+            $this->languageTopics[] = 'daterangetv:custom';
+        }
+        return $this->languageTopics;
+    }
+
+    /**
+     * {@inheritDoc}
+     * @return bool
+     */
+    public function beforeQuery()
+    {
+        if ($this->getProperty('valuesqry')) {
+            $this->setProperty('limit', 0);
+        }
+
+        return parent::beforeQuery();
+    }
+
+    /**
+     * {@inheritDoc}
      * @param xPDOQuery $c
      * @return xPDOQuery
      */
@@ -60,11 +85,13 @@ class ObjectGetListProcessor extends modObjectGetListProcessor
         $valuesQuery = $this->getProperty('valuesqry');
         $query = (!$valuesQuery) ? $this->getProperty('query') : '';
         if (!empty($query)) {
-            $conditions = [];
-            $or = '';
+            if (filter_var($query, FILTER_VALIDATE_INT)) {
+                $conditions = ['CAST(`' . $c->getAlias() . '`.`id` AS CHAR) LIKE "%' . intval($query) . '%"'];
+            } else {
+                $conditions = [];
+            }
             foreach ($this->search as $search) {
-                $conditions[$or . $search . ':LIKE'] = '%' . $query . '%';
-                $or = 'OR:';
+                $conditions['OR:' . $search . ':LIKE'] = '%' . $query . '%';
             }
             $c->where([$conditions]);
         }

@@ -8,7 +8,7 @@ Date range custom template variable in MODX Revolution.
 ## Features
 
 DaterangeTV is a custom template variable for MODX Revolution. The template
-variable displays two interdependent datapicker inputs.
+variable displays two interdependent date picker inputs.
 
 ## Installation
 

@@ -2,7 +2,7 @@
 /**
  * DaterangeTV
  *
- * Copyright 2013-2023 by Thomas Jakobi <office@treehillstudio.com>
+ * Copyright 2013-2026 by Thomas Jakobi <office@treehillstudio.com>
  *
  * @package daterangetv
  * @subpackage classfile
@@ -40,7 +40,7 @@ class DaterangeTV
      * The version
      * @var string $version
      */
-    public $version = '1.4.4';
+    public $version = '1.5.0';
 
     /**
      * The class options
@@ -57,7 +57,6 @@ class DaterangeTV
     public function __construct(modX &$modx, $options = [])
     {
         $this->modx =& $modx;
-        $this->namespace = $this->getOption('namespace', $options, $this->namespace);
 
         $corePath = $this->getOption('core_path', $options, $this->modx->getOption('core_path', null, MODX_CORE_PATH) . 'components/' . $this->namespace . '/');
         $assetsPath = $this->getOption('assets_path', $options, $this->modx->getOption('assets_path', null, MODX_ASSETS_PATH) . 'components/' . $this->namespace . '/');
@@ -155,7 +154,7 @@ class DaterangeTV
             $this->modx->controller->addCss($cssUrl . 'daterangetv.min.css?v=v' . $this->version);
         }
         $this->modx->controller->addHtml('<script type="text/javascript">' .
-            'DaterangeTV.config = ' . json_encode($this->options, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . ';' .
+            'DaterangeTV.config = ' . json_encode($this->getManagerOptions(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . ';' .
             '</script>');
     }
 
@@ -210,19 +209,44 @@ class DaterangeTV
 
         // get value
         $daterange = explode('||', $value);
-        $start = (isset($daterange[0]) && $daterange[0] != '') ? intval(strtotime($daterange[0])) : 0;
-        $end = (isset($daterange[1]) && $daterange[1] != '') ? intval(strtotime($daterange[1])) : 0;
+        $start = (isset($daterange[0]) && $daterange[0] != '') ? strtotime($daterange[0]) : false;
+        $end = (isset($daterange[1]) && $daterange[1] != '') ? strtotime($daterange[1]) : false;
+
+        // show a single date if only one value is set and nothing if no value is set
+        $start = ($start === false) ? $end : $start;
+        if ($start === false) {
+            return '';
+        }
 
         // set locale
         if ($locale) {
-            $currentLocale = setlocale(LC_ALL, 0);
+            $currentLocale = setlocale(LC_ALL, '0');
             if (!setlocale(LC_ALL, $locale) && $debug) {
                 $this->modx->log(xPDO::LOG_LEVEL_DEBUG, 'Locale ' . $locale . 'not valid!', '', 'DaterangeTV');
             }
         }
 
+        // the time is only shown, when it is enabled and the value contains one
+        $showTime = $this->getBooleanOption('showTime', $properties, false);
+        $startRaw = (isset($daterange[0]) && $daterange[0] != '') ? $daterange[0] : ($daterange[1] ?? '');
+        $startHasTime = $showTime && preg_match('/\d{1,2}:\d{2}/', $startRaw) === 1;
+        $endHasTime = $showTime && $end !== false && preg_match('/\d{1,2}:\d{2}/', $daterange[1]) === 1;
+
         // calculate daterange output
-        if ($end > $start) {
+        if ($startHasTime || $endHasTime) {
+            $timeFormat = $this->getOption('timeFormat', $properties) ?: ($this->getOption('time_format') ?: '%H:%M');
+            $startDate = trim(strftime($format[0] . $format[1] . $format[2], $start));
+            $output = $startHasTime ? $startDate . ', ' . trim(strftime($timeFormat, $start)) : $startDate;
+            if ($end !== false && $end > $start) {
+                $endTime = $endHasTime ? trim(strftime($timeFormat, $end)) : '';
+                if ($stripEqualParts && $startHasTime && $endHasTime && date('Ymd', $start) === date('Ymd', $end)) {
+                    $output .= $separator . $endTime;
+                } else {
+                    $endDate = trim(strftime($format[0] . $format[1] . $format[2], $end));
+                    $output .= $separator . ($endHasTime ? $endDate . ', ' . $endTime : $endDate);
+                }
+            }
+        } elseif ($end !== false && $end > $start) {
             $start_day = date('d', $start);
             $start_month = date('m', $start);
             $start_year = date('Y', $start);
@@ -267,5 +291,22 @@ class DaterangeTV
             }
         }
         return ($output);
+    }
+
+    /**
+     * Get the options used by the manager scripts, so that no server paths are output in the manager
+     *
+     * @param array|null $options Options to filter instead of the class options
+     * @return array
+     */
+    public function getManagerOptions(?array $options = null): array
+    {
+        return array_intersect_key($options ?? $this->options, array_flip([
+            'assetsUrl',
+            'connectorUrl',
+            'debug',
+            'modxversion',
+            'version',
+        ]));
     }
 }

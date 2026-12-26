@@ -13,9 +13,42 @@
 }
 
 .treehillstudio_window a {
-  color: #b2bf28;
+  color: rgb(69.9277605779%, 75.092879257%, 15.4953560372%);
   text-decoration: none;
 }
 .treehillstudio_window a:hover {
-  color: #77801a;
+  color: rgb(46.7698658411%, 50.2244582043%, 10.3637770898%);
+}
+
+.daterangetv-panel-input .x-panel,
+.daterangetv-panel-input .x-panel-bwrap,
+.daterangetv-panel-input .x-panel-body,
+.daterangetv-panel-input .x-form-element,
+.daterangetv-panel-input .x-datetime-wrap {
+  width: auto !important;
+}
+.daterangetv-panel-input .x-column-inner {
+  display: flex;
+  gap: 15px;
+  width: auto !important;
+}
+.daterangetv-panel-input .x-column {
+  flex: 1;
+  min-width: 0;
+  width: auto !important;
+}
+.daterangetv-panel-input .x-form-field-wrap {
+  width: 100% !important;
+}
+.daterangetv-panel-input .x-form-field-wrap .x-form-text {
+  width: calc(100% - 10px) !important;
+}
+.daterangetv-panel-input .x-datetime-wrap table {
+  width: 100%;
+}
+.daterangetv-panel-input .x-datetime-wrap td {
+  vertical-align: top;
+}
+.daterangetv-panel-input .x-datetime-wrap .ux-datetime-time {
+  width: 130px;
 }

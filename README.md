@@ -1,4 +1,4 @@
-[![Default Lexicon](https://hosted.weblate.org/widgets/modx-extras/-/modx-daterangetv-standard/svg-badge.svg)](https://hosted.weblate.org/projects/modx-extras/modx-daterangetv-standard/)
+[![Default Lexicon](https://hosted.weblate.org/widget/modx-extras/daterangetv/standard/svg-badge.svg)](https://hosted.weblate.org/projects/modx-extras/daterangetv/standard/)
 
 # DaterangeTV
 
@@ -7,7 +7,7 @@ Date range custom template variable in MODX Revolution.
 ## Features
 
 DaterangeTV is a custom template variable for MODX Revolution. The template
-variable displays two interdependent datapicker inputs.
+variable displays two interdependent date picker inputs.
 
 ## Installation
 
@@ -28,4 +28,4 @@ The project is licensed under the [GPLv2 license](https://github.com/Jako/Datera
 
 ## Translations
 
-Translations of the package can be made for the [Default Lexicon](https://hosted.weblate.org/projects/modx-extras/modx-daterangetv-standard/), the [Properties Lexicon](https://hosted.weblate.org/projects/modx-extras/modx-daterangetv-properties/) and the [System Setting Lexicon](https://hosted.weblate.org/projects/modx-extras/modx-daterangetv-system-settings/)
+Translations of the package can be made for the [Default Lexicon](https://hosted.weblate.org/projects/modx-extras/daterangetv/standard/), the [Properties Lexicon](https://hosted.weblate.org/projects/modx-extras/daterangetv/properties/) and the [System Setting Lexicon](https://hosted.weblate.org/projects/modx-extras/daterangetv/system-settings/)

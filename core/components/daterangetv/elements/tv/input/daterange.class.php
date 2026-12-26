@@ -38,7 +38,13 @@ class DaterangeInputRender extends modTemplateVarInputRender
      */
     public function process($value, array $params = [])
     {
-        $dateFormat = $this->modx->getOption('daterangetv.date_format', $params, $this->modx->getOption('manager_date_format'));
+        $dateFormat = $this->modx->getOption('dateFormat', $params, $this->modx->getOption('manager_date_format'), true);
+
+        $showTime = in_array($this->modx->getOption('showTime', $params, false), [true, 1, '1', 'true'], true);
+        // the date and time field expects the value in the database format
+        if ($showTime) {
+            $dateFormat = 'Y-m-d H:i:s';
+        }
 
         // set daterange value
         $daterange = [];
@@ -71,6 +77,7 @@ class DaterangeInputRender extends modTemplateVarInputRender
         $this->setPlaceholder('daterange', $daterange);
 
         // set params
+        $params['showTime'] = $showTime ? 'true' : 'false';
         $params['allowBlank'] = ($params['allowBlank'] === 'false' || $params['allowBlank'] === 0 || $params['allowBlank'] === false) ? 'false' : 'true';
         $this->setPlaceholder('params', $params);
     }

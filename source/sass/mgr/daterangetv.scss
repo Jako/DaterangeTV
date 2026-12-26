@@ -1,3 +1,5 @@
+@use "sass:color";
+
 $treehillstudio-color: #cbd842;
 
 .treehillstudio_about {
@@ -16,10 +18,56 @@ $treehillstudio-color: #cbd842;
 
 .treehillstudio_window {
   a {
-    color: darken($treehillstudio-color, 10);
+    color: color.adjust($treehillstudio-color, $lightness: -10%);
     text-decoration: none;
     &:hover {
-      color: darken($treehillstudio-color, 25);
+      color: color.adjust($treehillstudio-color, $lightness: -25%);
+    }
+  }
+}
+
+// The widths are set with CSS, because Ext can't measure them in a hidden tab
+.daterangetv-panel-input {
+  .x-panel,
+  .x-panel-bwrap,
+  .x-panel-body,
+  .x-form-element,
+  .x-datetime-wrap {
+    width: auto !important;
+  }
+
+  .x-column-inner {
+    display: flex;
+    gap: 15px;
+    width: auto !important;
+  }
+
+  .x-column {
+    flex: 1;
+    min-width: 0;
+    width: auto !important;
+  }
+
+  .x-form-field-wrap {
+    width: 100% !important;
+  }
+
+  // subtract the padding and the border of the MODX 2 inputs
+  .x-form-field-wrap .x-form-text {
+    width: calc(100% - 10px) !important;
+  }
+
+  .x-datetime-wrap {
+    table {
+      width: 100%;
+    }
+
+    td {
+      vertical-align: top;
+    }
+
+    .ux-datetime-time {
+      width: 130px;
     }
   }
 }

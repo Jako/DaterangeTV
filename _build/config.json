@@ -3,7 +3,7 @@
   "lowCaseName": "daterangetv",
   "description": "Date range custom template variable",
   "author": "Thomas Jakobi",
-  "version": "1.4.4",
+  "version": "1.5.0",
   "package": {
     "elements": {
       "plugins": [
@@ -40,11 +40,11 @@
             },
             {
               "name": "format",
-              "value": "%e.| %B |%Y"
+              "value": ""
             },
             {
               "name": "separator",
-              "value": "&thinsp;–&thinsp;"
+              "value": ""
             },
             {
               "name": "locale",
@@ -54,6 +54,14 @@
               "name": "stripEqualParts",
               "type": "combo-boolean",
               "value": "1"
+            },
+            {
+              "name": "showTime",
+              "value": ""
+            },
+            {
+              "name": "timeFormat",
+              "value": ""
             }
           ]
         }
@@ -80,6 +88,11 @@
         "key": "separator",
         "area": "site",
         "value": "&thinsp;–&thinsp;"
+      },
+      {
+        "key": "time_format",
+        "area": "site",
+        "value": "%H:%M"
       }
     ]
   },

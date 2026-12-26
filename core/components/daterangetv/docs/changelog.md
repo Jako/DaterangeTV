@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-26
+
+### Added
+
+- Enter and output a time for the start and the end of the date range
+- Czech, Danish, Dutch, French, Italian, Portuguese, Russian, Spanish, Swedish and Ukrainian translations
+
+### Changed
+
+- Full width date fields with a translated date picker, that uses the `manager_week_start` system setting
+- Validate the date range before a resource is saved
+- Don't expose server paths in the manager page options
+
+### Fixed
+
+- Fix the output of empty values, time zones and end value template variables
+- Fix the date format handling in the input render and the snippet
+- Fix the date limits, when a date is cleared
+
 ## [1.4.4] - 2023-09-01
 
 ### Fixed

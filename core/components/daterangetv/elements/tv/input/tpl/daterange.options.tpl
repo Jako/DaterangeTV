@@ -48,7 +48,7 @@
         }, {
             layout: 'column',
             items: [{
-                columnWidth: .5,
+                columnWidth: 0.5,
                 layout: 'form',
                 labelAlign: 'top',
                 items: [{
@@ -67,7 +67,7 @@
                     cls: 'desc-under'
                 }]
             }, {
-                columnWidth: .5,
+                columnWidth: 0.5,
                 layout: 'form',
                 labelAlign: 'top',
                 items: [{
@@ -88,13 +88,55 @@
                 }]
             }]
         }, {
+            layout: 'column',
+            items: [{
+                columnWidth: 0.5,
+                layout: 'form',
+                labelAlign: 'top',
+                items: [{
+                    xtype: 'combo-boolean',
+                    fieldLabel: _('daterangetv.showTime'),
+                    description: MODx.expandHelp ? '' : _('daterangetv.showTimeDesc'),
+                    name: 'inopt_showTime',
+                    hiddenName: 'inopt_showTime',
+                    id: 'inopt_showTime{/literal}{$tv}{literal}',
+                    value: params['showTime'] === '1' || params['showTime'] === 'true',
+                    anchor: '100%',
+                    listeners: oc
+                }, {
+                    xtype: MODx.expandHelp ? 'label' : 'hidden',
+                    forId: 'inopt_showTime{/literal}{$tv}{literal}',
+                    html: _('daterangetv.showTimeDesc'),
+                    cls: 'desc-under'
+                }]
+            }, {
+                columnWidth: 0.5,
+                layout: 'form',
+                labelAlign: 'top',
+                items: [{
+                    xtype: 'textfield',
+                    fieldLabel: _('daterangetv.timeFormat'),
+                    description: MODx.expandHelp ? '' : _('daterangetv.timeFormatDesc'),
+                    name: 'inopt_timeFormat',
+                    id: 'inopt_timeFormat{/literal}{$tv}{literal}',
+                    value: params['timeFormat'] || '',
+                    anchor: '100%',
+                    listeners: oc
+                }, {
+                    xtype: MODx.expandHelp ? 'label' : 'hidden',
+                    forId: 'inopt_timeFormat{/literal}{$tv}{literal}',
+                    html: _('daterangetv.timeFormatDesc'),
+                    cls: 'desc-under'
+                }]
+            }]
+        }, {
             cls: "treehillstudio_about",
             html: '<img width="146" height="40" src="' + DaterangeTV.config.assetsUrl + 'img/treehill-studio-small.png"' + ' srcset="' + DaterangeTV.config.assetsUrl + 'img/treehill-studio-small@2x.png 2x" alt="Treehill Studio">',
             listeners: {
                 afterrender: function (component) {
                     component.getEl().select('img').on('click', function () {
                         var msg = '<span style="display: inline-block; text-align: center"><img src="' + DaterangeTV.config.assetsUrl + 'img/treehill-studio.png" srcset="' + DaterangeTV.config.assetsUrl + 'img/treehill-studio@2x.png 2x" alt="Treehill Studio"><br>' +
-                            '&copy; 2013-2023 by <a href="https://treehillstudio.com" target="_blank">treehillstudio.com</a></span>';
+                            '&copy; 2013-2026 by <a href="https://treehillstudio.com" target="_blank">treehillstudio.com</a></span>';
                         Ext.Msg.show({
                             title: _('daterangetv') + ' ' + DaterangeTV.config.version,
                             msg: msg,

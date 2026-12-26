@@ -10,10 +10,12 @@
             xtype: 'daterangetv-combo-daterangetv',
             tvId: '{$tv->id}',
             endTV: '{$params.endTV}',
-            daterangeFormat: '{$params.dateFormat}' || MODx.config['manager_date_format'],
+            daterangeFormat: '{$params.dateFormat|escape:"javascript"}' || MODx.config['manager_date_format'],
             allowBlank: {$params.allowBlank},
-            daterangeStart: '{$daterange[0]}',
-            daterangeEnd: '{$daterange[1]}',
+            showTime: {$params.showTime},
+            timeFormat: '{$params.timeFormat|default:''|escape:"javascript"}' || MODx.config['manager_time_format'],
+            daterangeStart: '{$daterange[0]|escape:"javascript"}',
+            daterangeEnd: '{$daterange[1]|escape:"javascript"}',
             renderTo: 'modx-daterange-tv{$tv->id}'{literal}
         });
     });{/literal}
